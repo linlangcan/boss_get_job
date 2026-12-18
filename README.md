@@ -1,3 +1,15 @@
+# boss_get_job
+
+这个软件功能为：
+
+1. 自动在招聘软件上找到对应的招聘岗位
+2. 进入招聘者界面进行打招呼
+3. 后续聊天能够依据hr信息回复
+4. hr要求发简历能够发送简历
+5. 预约面试能够发送到飞书提醒用户
+
+---
+
 <!-- Project overview and usage guide. -->
 <h1 align="center">🍀 Get Jobs【工作无忧】</h1>
 <div align="center">
