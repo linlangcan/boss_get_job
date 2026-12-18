@@ -16,6 +16,8 @@ export default function EnvConfig() {
     apiKey: '',
     model: '',
     botIsSend: 0,
+    feishuHookUrl: '',
+    feishuIsSend: 0,
   })
 
   const [showApiKey, setShowApiKey] = useState(false)
@@ -52,6 +54,12 @@ export default function EnvConfig() {
             const val = String(raw ?? '').trim().toLowerCase()
             return val === '1' || val === 'true' ? 1 : 0
           })(),
+          feishuHookUrl: result.data.FEISHU_HOOK_URL || '',
+          feishuIsSend: (() => {
+            const raw = result.data.FEISHU_IS_SEND
+            const val = String(raw ?? '').trim().toLowerCase()
+            return val === '1' || val === 'true' ? 1 : 0
+          })(),
         })
       }
     } catch (error) {
@@ -76,6 +84,8 @@ export default function EnvConfig() {
         API_KEY: envConfig.apiKey,
         MODEL: envConfig.model,
         BOT_IS_SEND: String(envConfig.botIsSend ?? 0),
+        FEISHU_HOOK_URL: envConfig.feishuHookUrl,
+        FEISHU_IS_SEND: String(envConfig.feishuIsSend ?? 0),
       }
 
       const response = await fetch(`${API_BASE}/api/config`, {
@@ -172,6 +182,47 @@ export default function EnvConfig() {
               />
               <p className="text-xs text-muted-foreground">
                 企业微信群机器人webhook地址，用于接收通知消息
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* 飞书 Webhook —— 仿企业微信卡片，飞书蓝主题 */}
+        <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700 border-blue-400/30 bg-gradient-to-br from-blue-500/[0.06] to-transparent">
+          <CardHeader className="flex items-start gap-4">
+            <div className="min-w-0 space-y-2">
+              <CardTitle className="flex items-center gap-2">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-[#3370ff] to-[#245bdb] text-white text-xs font-bold shadow-md">飞</span>
+                飞书 Webhook
+                <span className="ml-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-[10px] font-medium text-blue-500 border border-blue-500/30">Feishu</span>
+              </CardTitle>
+              <CardDescription>配置飞书群自定义机器人，用于接收通知消息</CardDescription>
+            </div>
+            <div>
+              <button
+                type="button"
+                aria-label="飞书发送开关"
+                onClick={() => setEnvConfig({ ...envConfig, feishuIsSend: envConfig.feishuIsSend ? 0 : 1 })}
+                className={`relative inline-flex h-7 w-14 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-400/40 border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,.25)] ${envConfig.feishuIsSend ? 'bg-[#3370ff]/90 hover:bg-[#3370ff]' : 'bg-white/10 hover:bg-white/15'}`}
+              >
+                <span
+                  className={`absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${envConfig.feishuIsSend ? 'translate-x-7' : 'translate-x-0'}`}
+                />
+              </button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2">
+              <Label htmlFor="feishuHookUrl">Webhook URL</Label>
+              <Input
+                id="feishuHookUrl"
+                type="text"
+                value={envConfig.feishuHookUrl}
+                onChange={(e) => setEnvConfig({ ...envConfig, feishuHookUrl: e.target.value })}
+                placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/your_token"
+              />
+              <p className="text-xs text-muted-foreground">
+                飞书群「设置 → 群机器人 → 添加自定义机器人」获取的 Webhook 地址；开关打开且地址有效时才会推送
               </p>
             </div>
           </CardContent>
